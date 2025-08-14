@@ -113,7 +113,7 @@ async fn index(data: web::Data<AppState>) -> Result<HttpResponse> {
         r#"<!DOCTYPE html>
 <html>
 <head>
-    <title>SynPhoto Helper - Rust Edition</title>
+    <title>SynPhoto Helper</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
@@ -145,7 +145,6 @@ async fn index(data: web::Data<AppState>) -> Result<HttpResponse> {
         }}
         h1 {{ color: #333; margin-bottom: 10px; font-size: 2.5em; }}
         .subtitle {{ color: #666; margin-bottom: 30px; }}
-        .rust-badge {{ display: inline-block; background: #CE422B; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9em; margin-left: 10px; }}
         .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0; }}
         .stat {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; color: white; text-align: center; transform: translateY(0); transition: transform 0.3s; }}
         .stat:hover {{ transform: translateY(-5px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }}
@@ -157,17 +156,12 @@ async fn index(data: web::Data<AppState>) -> Result<HttpResponse> {
         .nav {{ margin: 30px 0; display: flex; gap: 20px; }}
         .nav a {{ padding: 12px 24px; background: #f8f8f8; color: #667eea; text-decoration: none; font-weight: 600; border-radius: 10px; transition: all 0.3s; }}
         .nav a:hover {{ background: #667eea; color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }}
-        .features {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0; }}
-        .feature {{ text-align: center; padding: 20px; }}
-        .feature-icon {{ font-size: 48px; margin-bottom: 10px; }}
-        .feature-title {{ font-weight: bold; color: #333; margin-bottom: 5px; }}
-        .feature-desc {{ color: #666; font-size: 14px; }}
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🦀 SynPhoto Helper <span class="rust-badge">Rust Edition</span></h1>
-        <p class="subtitle">High-Performance OCR Processing System for Synology Photos</p>
+        <h1>SynPhoto Helper</h1>
+        <p class="subtitle">OCR Processing System for Synology Photos</p>
         
         <div class="nav">
             <a href="/">📊 Dashboard</a>
@@ -197,28 +191,6 @@ async fn index(data: web::Data<AppState>) -> Result<HttpResponse> {
             </div>
         </div>
         
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">⚡</div>
-                <div class="feature-title">Blazing Fast</div>
-                <div class="feature-desc">10x faster than Python</div>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">🔒</div>
-                <div class="feature-title">Memory Safe</div>
-                <div class="feature-desc">Zero runtime errors</div>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">🚀</div>
-                <div class="feature-title">Concurrent</div>
-                <div class="feature-desc">Async processing</div>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">📦</div>
-                <div class="feature-title">Single Binary</div>
-                <div class="feature-desc">Easy deployment</div>
-            </div>
-        </div>
     </div>
 </body>
 </html>"#,
@@ -1879,7 +1851,7 @@ async fn main() -> anyhow::Result<()> {
             "postgres://synofotohelper:password@192.168.3.178:5432/synofoto".to_string()
         });
     
-    info!("Starting SynPhoto Helper (Rust Edition)");
+    info!("Starting SynPhoto Helper");
     info!("Connecting to database...");
     
     // Create database connection pool
@@ -1919,8 +1891,7 @@ async fn main() -> anyhow::Result<()> {
         scheduler_shutdown_rx: Arc::new(RwLock::new(shutdown_rx)),
     });
     
-    info!("🚀 Starting server on {}:{}", args.host, args.port);
-    info!("🦀 Rust-powered performance with memory safety");
+    info!("Starting server on {}:{}", args.host, args.port);
     
     // Start HTTP server
     HttpServer::new(move || {
